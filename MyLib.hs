@@ -346,6 +346,7 @@ myDict = Map.fromList [
  (8218, Right 1),
  (8220, Right 1),
  (8222, Right 1),
+ (8230, Right 1),
  (8257, Right 1),
  (8266, Right 25),
  (8544, Left "R"),
@@ -353,6 +354,7 @@ myDict = Map.fromList [
  (8553, Left "R"),
  (8556, Left "R"),
  (8557, Left "R"),
+ (9166, Right 1),
  (9644, Right 1),
  (9678, Right 33),
  (9679, Right 0),
@@ -614,8 +616,10 @@ myDict = Map.fromList [
  (42841, Right 43),
  (65288, Right 1),
  (65289, Right 1),
+ (65290, Right 1),
  (65293, Right 1),
- (65306, Right 1)
+ (65306, Right 1),
+ (65310, Right 1)
   ]
 
 -- ヘブライ語文字種判定(より安全に・通番関数で再定義)
@@ -953,7 +957,7 @@ insertBy cmp x ys@(y:ys') = case cmp x y of
 on :: (b -> b -> c) -> (a -> b) -> a -> a -> c
 on f g x y = f (g x) (g y)
 
-real_len :: CWString -> CInt -> CInt -> CInt -> IO CInt　　
+real_len :: CWString -> CInt -> CInt -> CInt -> IO CInt
 real_len cws len_c elem1 elem2 = do
     result <- (do
         if cws == nullPtr
